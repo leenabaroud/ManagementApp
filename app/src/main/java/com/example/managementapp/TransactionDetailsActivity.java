@@ -42,6 +42,8 @@ public class TransactionDetailsActivity extends AppCompatActivity {
             intent.putExtra("id", transactionId);
             startActivity(intent);
         });
+
+        binding.btnShareDetail.setOnClickListener(v -> shareTransaction());
     }
 
     private void loadTransactionData() {
@@ -70,6 +72,24 @@ public class TransactionDetailsActivity extends AppCompatActivity {
         } else {
             binding.tvDetailType.setTextColor(android.graphics.Color.parseColor("#F44336"));
         }
+    }
+
+    private void shareTransaction() {
+        if (currentTransaction == null) {
+            return;
+        }
+
+        String shareText = "Transaction details\n"
+                + "Type: " + binding.tvDetailType.getText() + "\n"
+                + "Amount: " + binding.tvDetailAmount.getText() + "\n"
+                + "Category: " + binding.tvDetailCategory.getText() + "\n"
+                + "Date: " + binding.tvDetailDate.getText() + "\n"
+                + "Note: " + binding.tvDetailNote.getText();
+
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+        startActivity(Intent.createChooser(shareIntent, "Share transaction"));
     }
 
     private void showDeleteConfirmDialog() {
