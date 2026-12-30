@@ -180,6 +180,18 @@
             android:text="Edit"
             android:textColor="#FFFFFF"
             app:cornerRadius="16dp"/>
+
+        <Button
+            android:id="@+id/btnShareDetail"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="#4CAF50"
+            android:text="Share"
+            android:textColor="#FFFFFF"
+            app:cornerRadius="16dp"/>
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
