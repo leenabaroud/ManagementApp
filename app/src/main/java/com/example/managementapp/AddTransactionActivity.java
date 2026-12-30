@@ -137,7 +137,13 @@ public class AddTransactionActivity extends AppCompatActivity {
             return;
         }
 
-        double amount = Double.parseDouble(amountStr);
+        double amount;
+        try {
+            amount = Double.parseDouble(amountStr);
+        } catch (NumberFormatException e) {
+            binding.etAmount.setError("Enter a valid amount");
+            return;
+        }
         String type = (checkedTypeId == R.id.rbIncome) ? "Income" : "Expense";
         String note = binding.noteTI.getText().toString().trim();
 
